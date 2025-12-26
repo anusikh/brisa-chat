@@ -1,0 +1,13 @@
+services:
+  db:
+    hostname: db
+    image: pgvector/pgvector:pg16 # Uses Postgres 16 with pgvector pre-installed
+    ports:
+      - "5432:5432"
+    restart: always
+    environment:
+      - POSTGRES_DB=vectordb
+      - POSTGRES_USER=myuser
+      - POSTGRES_PASSWORD=mypassword
+    volumes:
+      - ./postgres_data:/var/lib/postgresql/data
